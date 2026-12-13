@@ -1,42 +1,42 @@
 // =========================================
-// 1. DATABASE GALERI EKSPRESI & SECRET ENDINGS
+// 1. EXPRESSION GALLERY & SECRET ENDING DATABASE
 // =========================================
 const maryGalleryData = [
-  { label: "Calm", file: "sprites/mary_normal.png", desc: "Ekspresi default Mary — tenang, observatif, dan penuh teka-teki." },
-  { label: "Gentle Smile", file: "sprites/mary_smile.png", desc: "Senyum tipis saat membahas sisi personal dan hobi tengah malam Zax." },
-  { label: "Smug / Tease", file: "sprites/mary_smug.png", desc: "Tatapan menyindir saat membongkar riwayat distro-hopping Zax." },
-  { label: "Cold / Serious", file: "sprites/mary_serious.png", desc: "Ekspresi dingin saat akses arsip diputus paksa." }
+  { label: "Calm", file: "sprites/mary_normal.png", desc: "Mary's default expression — calm, observant, and enigmatic." },
+  { label: "Gentle Smile", file: "sprites/mary_smile.png", desc: "A faint smile while discussing Zax's personal side and late-night hobbies." },
+  { label: "Smug / Tease", file: "sprites/mary_smug.png", desc: "A teasing look while exposing Zax's distro-hopping history." },
+  { label: "Cold / Serious", file: "sprites/mary_serious.png", desc: "A cold expression when archive access is forcibly cut." }
 ];
 
-// Daftar ending dirahasiakan judul & deskripsinya sebelum dibuka
+// Secret ending titles and descriptions remain hidden before they are unlocked
 const secretEndingsCatalog = [
-  { id: "END_WORK", title: "ARCHIVE I: THE TECHNICIAN", desc: "Membongkar rekam jejak IT Support, jaringan, dan web development Zax." },
-  { id: "END_VIBE", title: "ARCHIVE II: MIDNIGHT FREQUENCY", desc: "Menemukan sisi santai: Windows 11 LTSC, IEM, maidcore, dan motor karbu." },
-  { id: "END_BAD", title: "ARCHIVE III: SEVERED CONNECTION", desc: "Memotong pembicaraan Mary dan membuat akses sangkar dikunci paksa." },
-  { id: "END_LOOP", title: "ARCHIVE IV: BEYOND THE CAGE (TRUE)", desc: "Menyadari anomali siklus pengulangan dan membuka kunci catatan rahasia Zax." }
+  { id: "END_WORK", title: "ARCHIVE I: THE TECHNICIAN", desc: "Uncover Zax's IT Support, networking, and web development history." },
+  { id: "END_VIBE", title: "ARCHIVE II: MIDNIGHT FREQUENCY", desc: "Discover his relaxed side: Windows 11 LTSC, IEMs, maidcore, and carbureted motorcycles." },
+  { id: "END_BAD", title: "ARCHIVE III: SEVERED CONNECTION", desc: "Interrupt Mary and force the cage's access to be locked." },
+  { id: "END_LOOP", title: "ARCHIVE IV: BEYOND THE CAGE (TRUE)", desc: "Recognize the repetition anomaly and unlock Zax's secret notes." }
 ];
 
 // =========================================
-// 2. NASKAH CERITA LOOPING (SINGKAT & PADAT)
+// 2. LOOPING STORY SCRIPT
 // =========================================
 function getStoryNodes(loopCount) {
-  // Dialog pembuka otomatis berubah mengikuti jumlah loop!
+  // The opening dialogue automatically changes with the loop count!
   const openingText =
     loopCount === 0
-      ? "Selamat datang. Pemilik sistem ini sedang tidak berada di tempat... Jadi, biar saya yang memandu Anda melihat catatan tentang dirinya."
+      ? "Welcome. The owner of this system is away... so allow me to guide you through his records."
       : loopCount === 1
-      ? "Oh? Anda kembali lagi? Sepertinya siklus arsip baru saja terulang... Baiklah, mari kita lihat jalur mana yang akan Anda pilih kali ini."
-      : `Siklus ke-${loopCount + 1}... Ingatan di dalam sangkar ini memang selalu berulang, tapi sepertinya Anda masih mencari sesuatu yang terlewat.`;
+      ? "Oh? You're back again? It seems the archive cycle has begun anew... Alright, let's see which path you'll choose this time."
+      : `Cycle ${loopCount + 1}... Memories inside this cage always repeat, but it seems you're still searching for something you missed.`;
 
   const startChoices = [
-    { label: "Siapa lu? Kok bisa ada di dalam web portofolio ini?", next: "node_intro" },
-    { label: "Langsung spill kerjaan & skill IT dia aja.", next: "node_work_1" }
+    { label: "Who are you? How are you inside this portfolio website?", next: "node_intro" },
+    { label: "Skip straight to his job and IT skills.", next: "node_work_1" }
   ];
 
-  // Opsi rahasia cuma muncul kalau pemain sudah pernah namatin minimal 1 loop!
+  // Secret options appear only after the player has completed at least one loop!
   if (loopCount >= 1) {
     startChoices.push({
-      label: "[ANOMALY] Kenapa dialog lu berubah dari siklus sebelumnya?",
+      label: "[ANOMALY] Why is your dialogue different from the previous cycle?",
       next: "node_loop_1"
     });
   }
@@ -45,7 +45,7 @@ function getStoryNodes(loopCount) {
     start: {
       speaker: "Mary Harker",
       sprite: loopCount > 0 ? "sprites/mary_smug.png" : "sprites/mary_normal.png",
-      bg: "theme:default", // Ganti jadi "bg/nama_file.jpg" kalau sudah ada gambar
+      bg: "theme:default", // Replace with "bg/file_name.jpg" if an image is available
       text: openingText,
       choices: startChoices
     },
@@ -54,11 +54,11 @@ function getStoryNodes(loopCount) {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smile.png",
       bg: "theme:default",
-      text: "Saya Mary. Anggap saja arsiparis yang menjaga 'sangkar' digital milik Zax. Daripada membaca daftar CV yang membosankan, bukankah lebih menarik mendengar versi jujurnya?",
+      text: "I'm Mary. Think of me as the archivist guarding Zax's digital 'cage.' Rather than reading a boring resume, wouldn't you prefer to hear his honest version?",
       choices: [
-        { label: "Boleh, bongkar fun fact soal kebiasaan dia.", next: "node_fun_1" },
-        { label: "Ceritain soal skill teknis dan ngodingnya dulu.", next: "node_work_1" },
-        { label: "Nggak minat ah, gw mau close aja.", next: "end_bad" }
+        { label: "Sure, reveal some fun facts about his habits.", next: "node_fun_1" },
+        { label: "Tell me about his technical skills and coding first.", next: "node_work_1" },
+        { label: "Not interested. I want to close this.", next: "end_bad" }
       ]
     },
 
@@ -67,17 +67,17 @@ function getStoryNodes(loopCount) {
       speaker: "Mary Harker",
       sprite: "sprites/mary_normal.png",
       bg: "theme:night",
-      text: "Di dunia nyata, Zax bekerja sebagai IT Support. Kesehariannya berkutat dengan Active Directory, jaringan, menyiapkan perangkat kantor, hingga keluhan user yang terkadang di luar nalar.",
+      text: "In the real world, Zax works in IT Support. His days involve Active Directory, networking, setting up office devices, and occasionally dealing with rather absurd user complaints.",
       next: "node_work_2"
     },
     node_work_2: {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smile.png",
       bg: "theme:night",
-      text: "Pulang kerja, ia beralih merakit antarmuka web menggunakan Laravel dan Vanilla JavaScript—seperti desktop monokrom azhkrtOS yang baru saja Anda tinggalkan.",
+      text: "After work, he switches to building web interfaces with Laravel and Vanilla JavaScript—much like the monochrome azhkrtOS desktop you just left.",
       choices: [
-        { label: "Terus kalau hobi atau sisi random dia di luar kerja?", next: "node_fun_1" },
-        { label: "Cukup jelas soal profil kerjanya. Makasih, Mary.", next: "end_work" }
+        { label: "What about his hobbies or random side outside work?", next: "node_fun_1" },
+        { label: "That's enough about his work profile. Thanks, Mary.", next: "end_work" }
       ]
     },
 
@@ -86,17 +86,17 @@ function getStoryNodes(loopCount) {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smug.png",
       bg: "theme:night",
-      text: "Fakta menarik pertama: dulu ia sempat keranjingan mencoba berbagai distro Linux. Namun akhirnya ia 'tobat' dan memilih menetap di Windows 11 LTSC demi ketenangan batin.",
+      text: "First fun fact: he was once obsessed with trying different Linux distributions. Eventually, he stopped hopping and settled on Windows 11 LTSC for peace of mind.",
       next: "node_fun_2"
     },
     node_fun_2: {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smile.png",
       bg: "theme:night",
-      text: "Saat larut malam, ia memasang IEM kabelnya, memutar shoegaze atau maidcore, lalu tenggelam dalam visual novel, oprek mesin skuter karburator, atau bikin game.",
+      text: "Late at night, he plugs in his wired IEMs, plays shoegaze or maidcore, and disappears into visual novels, carburetor tuning, or game development.",
       choices: [
-        { label: "Satu frekuensi nih. Salam buat dia!", next: "end_vibe" },
-        { label: "Bilangin ke dia, kurang-kurangin begadangnya.", next: "end_bad" }
+        { label: "We're on the same wavelength. Say hello to him!", next: "end_vibe" },
+        { label: "Tell him to stop staying up so late.", next: "end_bad" }
       ]
     },
 
@@ -105,16 +105,16 @@ function getStoryNodes(loopCount) {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smug.png",
       bg: "theme:void",
-      text: "Fufufu... Jadi Anda sadar? Setiap kali catatan ini ditutup, sistem memutar ulang waktu dari awal. Tapi ingatan saya tidak ikut terhapus.",
+      text: "Fufufu... So you noticed? Every time these records are closed, the system rewinds from the beginning. But my memories are not erased.",
       next: "node_loop_2"
     },
     node_loop_2: {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smile.png",
       bg: "theme:void",
-      text: "Catatan rahasia terakhir: Zax membangun seluruh ruang ini dari nol sebagai bukti bahwa kode dan estetika bisa menyatu tanpa kehilangan identitasnya sendiri.",
+      text: "Final secret record: Zax built this entire space from scratch to prove that code and aesthetics can coexist without losing their identity.",
       choices: [
-        { label: "Simpan catatan ini ke arsip.", next: "end_loop" }
+        { label: "Save this record to the archives.", next: "end_loop" }
       ]
     },
 
@@ -123,28 +123,28 @@ function getStoryNodes(loopCount) {
       speaker: "SYSTEM // ARCHIVE",
       sprite: "sprites/mary_smile.png",
       bg: "theme:default",
-      text: "[ARCHIVE UNLOCKED] — Profil teknis Zax telah dicatat. Siklus siap diulang jika Anda ingin mencari sisi lainnya.",
+      text: "[ARCHIVE UNLOCKED] — Zax's technical profile has been recorded. The cycle is ready to restart if you want to explore his other side.",
       endingId: "END_WORK"
     },
     end_vibe: {
       speaker: "SYSTEM // ARCHIVE",
       sprite: "sprites/mary_smile.png",
       bg: "theme:night",
-      text: "[ARCHIVE UNLOCKED] — Anda telah mengenal sisi personal di balik layar azhkrtOS. Mary tersenyum tipis sebelum memutar ulang siklus.",
+      text: "[ARCHIVE UNLOCKED] — You've gotten to know the personal side behind azhkrtOS. Mary gives a faint smile before restarting the cycle.",
       endingId: "END_VIBE"
     },
     end_bad: {
       speaker: "Mary Harker",
       sprite: "sprites/mary_serious.png",
       bg: "theme:crimson",
-      text: "[CONNECTION SEVERED] — \"Sungguh tidak sopan memotong pembicaraan seperti itu.\" — Akses Anda diputus paksa.",
+      text: "[CONNECTION SEVERED] — \"It is extremely rude to interrupt a conversation like that.\" — Your access has been forcibly terminated.",
       endingId: "END_BAD"
     },
     end_loop: {
       speaker: "Mary Harker",
       sprite: "sprites/mary_smile.png",
       bg: "theme:void",
-      text: "[TRUE ARCHIVE UNLOCKED] — \"Terima kasih sudah mengulang siklus ini sampai sejauh ini, Tamu.\" — Seluruh rahasia sangkar telah terbuka.",
+      text: "[TRUE ARCHIVE UNLOCKED] — \"Thank you for repeating this cycle all the way here, Visitor.\" — Every secret of the cage has been unlocked.",
       endingId: "END_LOOP"
     }
   };
@@ -207,7 +207,7 @@ function applyBackground(bgValue) {
     const themeName = (bgValue || 'theme:default').replace('theme:', '');
     vnBgLayer.classList.add(`theme-${themeName}`);
   } else {
-    // Jika pakai file gambar (contoh: "bg/room_night.jpg")
+    // Use an image file, for example "bg/room_night.jpg"
     vnBgLayer.classList.add('has-image');
     vnBgLayer.style.backgroundImage = `url('${bgValue}')`;
   }
@@ -281,7 +281,7 @@ function showNodeActions(node) {
     const loopBtn = document.createElement('button');
     loopBtn.type = 'button';
     loopBtn.className = 'vn-choice-btn';
-    loopBtn.textContent = `↻ Masuk ke Siklus Loop #${state.loopCount}`;
+    loopBtn.textContent = `↻ Enter Loop Cycle #${state.loopCount}`;
     loopBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       renderNode('start');
@@ -364,7 +364,7 @@ function renderSaveSlots(allowSaving) {
         <span>SLOT 0${idx + 1}</span>
         <span>${slot ? slot.date : 'EMPTY'}</span>
       </div>
-      <div class="slot-preview">${slot ? `[Cycle #${slot.loopCount}] ${slot.snippet}` : 'Belum ada data tersimpan.'}</div>
+      <div class="slot-preview">${slot ? `[Cycle #${slot.loopCount}] ${slot.snippet}` : 'No saved data yet.'}</div>
       <div class="slot-actions">
         <button type="button" class="slot-btn save-act" ${!allowSaving ? 'disabled' : ''}>Save Here</button>
         <button type="button" class="slot-btn load-act" ${!slot ? 'disabled' : ''}>Load</button>
@@ -377,7 +377,7 @@ function renderSaveSlots(allowSaving) {
         nodeKey: state.currentNode,
         loopCount: state.loopCount,
         snippet: (node?.text || '').slice(0, 58) + '...',
-        date: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        date: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
       };
       localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(state.slots));
       renderSaveSlots(allowSaving);
@@ -395,12 +395,12 @@ function renderSaveSlots(allowSaving) {
 }
 
 document.getElementById('btnOpenLoad')?.addEventListener('click', () => {
-  renderSaveSlots(false); // Dari Main Menu cuma bisa Load
+  renderSaveSlots(false); // From the main menu, slots can only be loaded
   openModal('modalSaveLoad');
 });
 
 document.getElementById('hudQuickSave')?.addEventListener('click', () => {
-  renderSaveSlots(true); // Dari dalam game bisa Save & Load
+  renderSaveSlots(true); // From inside the game, slots can be saved or loaded
   openModal('modalSaveLoad');
 });
 
@@ -425,7 +425,7 @@ function openGalleryModal() {
     exprContainer.appendChild(b);
   });
 
-  // Render daftar ending (yang belum kebuka disembunyikan jadi ???)
+  // Render endings; locked entries are shown as ???
   document.getElementById('galEndCount').textContent = `${state.unlockedEndings.length} / ???`;
   const endList = document.getElementById('galEndingList');
   endList.innerHTML = '';
@@ -436,7 +436,7 @@ function openGalleryModal() {
     div.className = `end-item ${isUnlocked ? 'unlocked' : ''}`;
     div.innerHTML = isUnlocked
       ? `<strong>✓ ${end.title}</strong><span>${end.desc}</span>`
-      : `<strong>🔒 ??? [ENCRYPTED ARCHIVE]</strong><span>Selesaikan rute tertentu untuk membuka catatan ini.</span>`;
+      : `<strong>🔒 ??? [ENCRYPTED ARCHIVE]</strong><span>Complete a specific route to unlock this record.</span>`;
     endList.appendChild(div);
   });
 

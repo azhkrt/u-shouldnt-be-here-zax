@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,13 +15,13 @@
   <section class="main-menu" id="mainMenu">
     <div class="menu-bg-dots"></div>
     <div class="menu-content">
-      <div class="menu-badge">✦ ARCHIVE SIMULATION // LOOP SYSTEM ✦</div>
-      <h1 class="menu-title">DOSSIER: <span>azhkrt</span></h1>
-      <p class="menu-sub">Narrated by Mary Harker — Non-profit Fan Showcase</p>
+      <div class="menu-badge">✦Website still on Development, please expect short story or smth like that✦</div>
+      <h1 class="menu-title">zax、君はここにいるべきじゃない</h1>
+      <p class="menu-sub">Narrated by Mary Harker</p>
 
       <nav class="menu-buttons">
         <button type="button" class="m-btn primary" id="btnNewGame">
-          <i class="fas fa-play"></i> Mulai dari Awal
+          <i class="fas fa-play"></i> Start from Beginning
         </button>
         <button type="button" class="m-btn" id="btnContinue" disabled>
           <i class="fas fa-forward"></i> Continue
@@ -82,7 +82,7 @@
 
     <!-- Dialogue Box -->
     <section class="dialog-wrapper">
-      <div class="dialog-box" id="vnDialogBox" title="Klik untuk mempercepat / lanjut">
+      <div class="dialog-box" id="vnDialogBox" title="Click to skip / continue">
         <div class="speaker-tag" id="vnSpeaker">Mary Harker</div>
         <p class="dialog-text" id="vnText"></p>
         <div class="dialog-hint" id="vnHint">Click to continue ▼</div>
@@ -101,7 +101,7 @@
         <h3><i class="fas fa-save"></i> Memory Slots (Save / Load)</h3>
         <button type="button" class="modal-close" data-close-modal><i class="fas fa-times"></i></button>
       </div>
-      <p class="modal-desc">Simpan progres cerita atau muat ulang dari titik percabangan tertentu.</p>
+      <p class="modal-desc">Save your story progress or load it from a specific branch point.</p>
       <div class="slots-grid" id="saveSlotsGrid"></div>
     </div>
 
@@ -113,19 +113,19 @@
       </div>
 
       <div class="gallery-layout">
-        <!-- Kiri: Viewer Ekspresi Mary Harker -->
+        <!-- Left: Mary Harker expression viewer -->
         <div class="gallery-viewer">
           <div class="gallery-stage">
             <img id="galPreviewImg" src="sprites/mary_normal.png" alt="Mary Expression" />
           </div>
-          <div class="gallery-caption" id="galCaption">Default — Sikap tenang dan observatif khas Mary.</div>
+          <div class="gallery-caption" id="galCaption">Default — Mary's calm and observant demeanor.</div>
           <div class="gallery-expr-btns" id="galExprBtns"></div>
         </div>
 
-        <!-- Kanan: Daftar Ending Rahasia -->
+        <!-- Right: Secret ending list -->
         <div class="gallery-endings">
           <h4>Discovered Endings (<span id="galEndCount">0 / ???</span>)</h4>
-          <p class="modal-desc">Total arsip dirahasiakan oleh sistem. Ulangi siklus untuk membuka seluruh catatan.</p>
+          <p class="modal-desc">The total number of archives is hidden by the system. Repeat the cycle to unlock every record.</p>
           <div class="ending-cards" id="galEndingList"></div>
         </div>
       </div>
@@ -141,8 +141,8 @@
       <div class="settings-list">
         <div class="set-item">
           <div>
-            <strong>Kecepatan Teks (Typewriter)</strong>
-            <span>Atur seberapa cepat Mary mengetik dialog</span>
+            <strong>Text Speed (Typewriter)</strong>
+            <span>Adjust how quickly Mary types dialogue</span>
           </div>
           <div class="set-control">
             <input type="range" id="setSpeedRange" min="8" max="55" value="22" />
@@ -152,10 +152,10 @@
 
         <div class="set-item">
           <div>
-            <strong>Reset Seluruh Memori & Loop</strong>
-            <span>Hapus semua slot save, riwayat loop, dan ending terbuka</span>
+            <strong>Reset All Memory & Loops</strong>
+            <span>Delete all save slots, loop history, and unlocked endings</span>
           </div>
-          <button type="button" class="m-btn danger small" id="btnWipeAll">Format Data</button>
+          <button type="button" class="m-btn danger small" id="btnWipeAll">Reset Data</button>
         </div>
       </div>
     </div>

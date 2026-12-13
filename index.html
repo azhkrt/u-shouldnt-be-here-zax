@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aoi Tori // Dossier: azhkrt</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================
+       1. MAIN MENU (TITLE SCREEN)
+       ========================================= -->
+  <section class="main-menu" id="mainMenu">
+    <div class="menu-bg-dots"></div>
+    <div class="menu-content">
+      <div class="menu-badge">✦ ARCHIVE SIMULATION // LOOP SYSTEM ✦</div>
+      <h1 class="menu-title">DOSSIER: <span>azhkrt</span></h1>
+      <p class="menu-sub">Narrated by Mary Harker — Non-profit Fan Showcase</p>
+
+      <nav class="menu-buttons">
+        <button type="button" class="m-btn primary" id="btnNewGame">
+          <i class="fas fa-play"></i> Mulai dari Awal
+        </button>
+        <button type="button" class="m-btn" id="btnContinue" disabled>
+          <i class="fas fa-forward"></i> Continue
+        </button>
+        <button type="button" class="m-btn" id="btnOpenLoad">
+          <i class="fas fa-folder-open"></i> Save / Load Data
+        </button>
+        <button type="button" class="m-btn" id="btnOpenGallery">
+          <i class="fas fa-images"></i> Character Gallery & Archives
+        </button>
+        <button type="button" class="m-btn" id="btnOpenSettings">
+          <i class="fas fa-sliders-h"></i> Settings
+        </button>
+        <button type="button" class="m-btn danger" id="btnQuit">
+          <i class="fas fa-power-off"></i> Quit to azhkrtOS
+        </button>
+      </nav>
+
+      <div class="menu-status-bar">
+        <span id="menuLoopCount">Cycle Loop: #0</span>
+        <span>•</span>
+        <span id="menuEndingSecret">Archives Unlocked: 0 / ???</span>
+      </div>
+    </div>
+
+    <!-- Preview Sprite di Main Menu -->
+    <div class="menu-art">
+      <img src="sprites/mary_normal.png" alt="Mary Harker" />
+    </div>
+  </section>
+
+  <!-- =========================================
+       2. VISUAL NOVEL GAMEPLAY STAGE
+       ========================================= -->
+  <main class="vn-stage hidden" id="vnStage">
+    <!-- Dynamic Background Layer -->
+    <div class="vn-bg-layer theme-default" id="vnBgLayer"></div>
+
+    <!-- Top Quick HUD -->
+    <header class="vn-hud">
+      <div class="hud-left">
+        <button type="button" class="hud-btn" id="hudBackMenu"><i class="fas fa-bars"></i> Title</button>
+        <button type="button" class="hud-btn" id="hudQuickSave"><i class="fas fa-save"></i> Save / Load</button>
+      </div>
+      <div class="hud-center" id="hudLoopBadge">CYCLE #0</div>
+      <div class="hud-right">
+        <span class="hud-secret" id="hudEndingBadge">Endings: 0 / ???</span>
+      </div>
+    </header>
+
+    <!-- Character Sprite -->
+    <div class="sprite-area">
+      <img id="vnSprite" src="sprites/mary_normal.png" alt="Mary Harker" />
+    </div>
+
+    <!-- Branching Choices -->
+    <div class="choices-overlay" id="vnChoices"></div>
+
+    <!-- Dialogue Box -->
+    <section class="dialog-wrapper">
+      <div class="dialog-box" id="vnDialogBox" title="Klik untuk mempercepat / lanjut">
+        <div class="speaker-tag" id="vnSpeaker">Mary Harker</div>
+        <p class="dialog-text" id="vnText"></p>
+        <div class="dialog-hint" id="vnHint">Click to continue ▼</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       3. MODAL OVERLAY (SAVE/LOAD, GALLERY, SETTINGS)
+       ========================================= -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+
+    <!-- MODAL A: SAVE / LOAD SLOTS -->
+    <div class="vn-modal hidden" id="modalSaveLoad">
+      <div class="modal-header">
+        <h3><i class="fas fa-save"></i> Memory Slots (Save / Load)</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-desc">Simpan progres cerita atau muat ulang dari titik percabangan tertentu.</p>
+      <div class="slots-grid" id="saveSlotsGrid"></div>
+    </div>
+
+    <!-- MODAL B: CHARACTER GALLERY & SECRET ENDINGS -->
+    <div class="vn-modal hidden" id="modalGallery">
+      <div class="modal-header">
+        <h3><i class="fas fa-images"></i> Character Gallery & Secret Archives</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="gallery-layout">
+        <!-- Kiri: Viewer Ekspresi Mary Harker -->
+        <div class="gallery-viewer">
+          <div class="gallery-stage">
+            <img id="galPreviewImg" src="sprites/mary_normal.png" alt="Mary Expression" />
+          </div>
+          <div class="gallery-caption" id="galCaption">Default — Sikap tenang dan observatif khas Mary.</div>
+          <div class="gallery-expr-btns" id="galExprBtns"></div>
+        </div>
+
+        <!-- Kanan: Daftar Ending Rahasia -->
+        <div class="gallery-endings">
+          <h4>Discovered Endings (<span id="galEndCount">0 / ???</span>)</h4>
+          <p class="modal-desc">Total arsip dirahasiakan oleh sistem. Ulangi siklus untuk membuka seluruh catatan.</p>
+          <div class="ending-cards" id="galEndingList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL C: SETTINGS -->
+    <div class="vn-modal hidden" id="modalSettings">
+      <div class="modal-header">
+        <h3><i class="fas fa-sliders-h"></i> System Configuration</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="settings-list">
+        <div class="set-item">
+          <div>
+            <strong>Kecepatan Teks (Typewriter)</strong>
+            <span>Atur seberapa cepat Mary mengetik dialog</span>
+          </div>
+          <div class="set-control">
+            <input type="range" id="setSpeedRange" min="8" max="55" value="22" />
+            <span id="setSpeedText">Normal</span>
+          </div>
+        </div>
+
+        <div class="set-item">
+          <div>
+            <strong>Reset Seluruh Memori & Loop</strong>
+            <span>Hapus semua slot save, riwayat loop, dan ending terbuka</span>
+          </div>
+          <button type="button" class="m-btn danger small" id="btnWipeAll">Format Data</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="story.js"></script>
+</body>
+</html>
